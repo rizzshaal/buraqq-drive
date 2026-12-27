@@ -1,3 +1,4 @@
+
 -- Buraqq Drive - Phase 1 Database Schema (PostgreSQL 17)
 -- Core tables: users, driver_profiles, bookings, booking_status_history
 -- Supporting table: password_reset_tokens (for secure password reset workflow)
@@ -19,6 +20,7 @@ CREATE TABLE IF NOT EXISTS users (
     full_name       VARCHAR(120) NOT NULL,
     email           VARCHAR(255) NOT NULL UNIQUE,
     phone           VARCHAR(30)  NOT NULL,
+    address         TEXT         NULL,
     password_hash   VARCHAR(255) NOT NULL,
     role            VARCHAR(20)  NOT NULL
                     CHECK (role IN ('customer', 'driver', 'admin')),
