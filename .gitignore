@@ -36,3 +36,14 @@ htmlcov/
 
 # Local uploads and temporary files
 uploads/
+
+# Terraform local files and sensitive state
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+
+# Accidental local folder
+Telegram Desktop/

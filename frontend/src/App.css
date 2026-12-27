@@ -3054,3 +3054,314 @@ body,
 .osm-suggestions {
   z-index: 1500 !important;
 }
+
+
+/* ============================================================
+   About Page — Live Night-Drive Background & Scroll Animations
+   ============================================================ */
+
+.about-page {
+  position: relative;
+  overflow-x: clip;
+}
+
+/* Thin crimson progress indicator along top edge while scrolling */
+.scroll-progress-bar {
+  position: fixed;
+  top: var(--nav-height);
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  z-index: 49;
+  pointer-events: none;
+  box-shadow: 0 0 10px rgba(240, 29, 45, 0.55);
+}
+
+.about-hero {
+  position: relative;
+  padding: 4.75rem 0 4.25rem;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-primary);
+}
+
+.about-hero-bg {
+  position: absolute;
+  inset: -40px 0 -40px 0;
+  pointer-events: none;
+  overflow: hidden;
+  will-change: transform;
+}
+
+/* Ambient slowly drifting glows */
+.about-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(85px);
+  opacity: 0.34;
+}
+
+.about-orb-red {
+  width: 440px;
+  height: 440px;
+  background: radial-gradient(circle, rgba(240, 29, 45, 0.52) 0%, rgba(240, 29, 45, 0) 72%);
+  top: -80px;
+  right: -60px;
+  animation: about-orb-drift-a 12s ease-in-out infinite alternate;
+}
+
+.about-orb-slate {
+  width: 380px;
+  height: 380px;
+  background: radial-gradient(circle, rgba(164, 174, 188, 0.22) 0%, rgba(164, 174, 188, 0) 72%);
+  bottom: -90px;
+  left: -80px;
+  animation: about-orb-drift-b 15s ease-in-out infinite alternate;
+}
+
+@keyframes about-orb-drift-a {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(-48px, 34px, 0) scale(1.1); }
+}
+
+@keyframes about-orb-drift-b {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(40px, -28px, 0) scale(1.08); }
+}
+
+/* Subtle live moving grid horizon echoing highway motion */
+.about-road-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(43, 52, 66, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(43, 52, 66, 0.22) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, #000 30%, transparent 100%);
+  animation: about-grid-move 18s linear infinite;
+}
+
+@keyframes about-grid-move {
+  from { background-position: 0 0; }
+  to { background-position: 0 56px; }
+}
+
+/* Sleek passing red/silver highway light streaks */
+.about-light-streak {
+  position: absolute;
+  height: 2px;
+  border-radius: 999px;
+  opacity: 0;
+  filter: blur(0.4px);
+}
+
+.about-light-streak.streak-1 {
+  top: 24%;
+  width: 180px;
+  background: linear-gradient(90deg, transparent, rgba(240, 29, 45, 0.7), transparent);
+  animation: about-streak-pass 7.5s linear infinite;
+}
+
+.about-light-streak.streak-2 {
+  top: 62%;
+  width: 240px;
+  background: linear-gradient(90deg, transparent, rgba(243, 245, 248, 0.28), transparent);
+  animation: about-streak-pass 10.5s linear 2.5s infinite;
+}
+
+.about-light-streak.streak-3 {
+  top: 84%;
+  width: 160px;
+  background: linear-gradient(90deg, transparent, rgba(240, 29, 45, 0.52), transparent);
+  animation: about-streak-pass 8.8s linear 4.2s infinite;
+}
+
+@keyframes about-streak-pass {
+  0% { left: -260px; opacity: 0; }
+  12% { opacity: 0.85; }
+  88% { opacity: 0.85; }
+  100% { left: 105%; opacity: 0; }
+}
+
+.about-hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.about-hero-title {
+  line-height: 1.08;
+}
+
+.brand-accent {
+  color: var(--accent);
+}
+
+.about-trust-panel {
+  background: rgba(21, 27, 36, 0.84);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+}
+
+.about-icon-accent {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid rgba(240, 29, 45, 0.26);
+}
+
+/* About Content Sections */
+.about-section {
+  padding: 4rem 0;
+}
+
+.about-section-alt {
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border);
+}
+
+.about-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.about-step-card {
+  padding: 1.35rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  transition: transform 0.22s ease, border-color 0.22s ease;
+}
+
+.about-step-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+}
+
+.about-step-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.about-step-num {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--border-strong);
+  letter-spacing: 0.04em;
+}
+
+.about-step-card h3 {
+  font-size: 1.02rem;
+  margin-bottom: 0.4rem;
+}
+
+.about-step-card p {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.about-feature-card {
+  transition: transform 0.22s ease, border-color 0.22s ease;
+}
+
+.about-feature-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+}
+
+.about-promise-banner {
+  margin-top: 2.5rem;
+  padding: 2rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.about-promise-banner h2 {
+  font-size: 1.35rem;
+  margin-bottom: 0.3rem;
+}
+
+.about-promise-banner p {
+  color: var(--text-secondary);
+  font-size: 0.94rem;
+}
+
+.about-promise-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.about-promise-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--success);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+/* Scroll-triggered reveal transitions */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (max-width: 960px) {
+  .about-steps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .about-hero {
+    padding: 3.25rem 0 3rem;
+  }
+
+  .about-section {
+    padding: 3rem 0;
+  }
+
+  .about-steps-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-promise-banner {
+    padding: 1.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-orb,
+  .about-road-grid,
+  .about-light-streak {
+    animation: none !important;
+  }
+
+  .reveal-on-scroll {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

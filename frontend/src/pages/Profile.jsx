@@ -851,7 +851,7 @@ export default function Profile() {
                   </button>
                 </div>
                 <p className="form-hint" style={{ marginTop: '0.75rem' }}>
-                  Promotional reward credits are not yet active in Phase 1. Your code is ready to share once referral payouts launch.
+                  Promotional reward credits will be activated in an upcoming release. Your code is ready to share once referral rewards launch.
                 </p>
               </div>
             )}
