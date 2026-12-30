@@ -34,8 +34,8 @@ jobs:
 
     env:
       DATABASE_URL: postgresql+psycopg://buraqq_user:test_password@localhost:5432/buraqq_drive
-      SECRET_KEY: ci-test-secret
-      JWT_SECRET_KEY: ci-test-jwt-secret
+      SECRET_KEY: ci-test-secret-key-at-least-32-characters
+      JWT_SECRET_KEY: ci-test-jwt-secret-key-at-least-32-characters
       EXPOSE_RESET_TOKEN_IN_DEV: "true"
 
     steps:

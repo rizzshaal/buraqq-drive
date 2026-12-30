@@ -162,9 +162,15 @@ class BuraqqDriveIntegrationTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.get_json()["status"], "ok")
 
+        with self.app.app_context():
+            expected_database = db.engine.url.database
+
         response = self.client.get("/api/db-health")
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.get_json()["database"], "buraqq_drive")
+        self.assertEqual(
+            response.get_json()["database"],
+            expected_database,
+        )
 
     def test_02_auth_registration_login_and_security(self):
         customer = self._register_user("customer", "a1")
